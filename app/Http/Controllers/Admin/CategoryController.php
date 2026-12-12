@@ -42,9 +42,11 @@ class CategoryController extends Controller
             ->defaultSort('sort_order')
             ->get();
 
+        $tree = $this->buildTree($categories);
+
         return Inertia::render('Admin/Categories/Index', [
-            'tree' => $this->buildTree($categories),
-            'total' => $categories->count(),
+            'tree' => $tree,
+            'total' => count($tree),
             'filters' => $request->input('filter', []),
         ]);
     }

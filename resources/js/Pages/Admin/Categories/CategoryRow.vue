@@ -3,48 +3,48 @@ import { Link } from '@inertiajs/vue3'
 
 defineProps({
     node: { type: Object, required: true },
-    depth: { type: Number, default: 0 },
 })
 
 defineEmits(['delete'])
+
+const expanded = ref(false)
 </script>
 
 <template>
-    <tr class="border-b dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700">
-        <td class="px-6 py-3">
-            <div class="flex items-center" :style="{ paddingLeft: `${depth * 20}px` }">
-                <span v-if="depth > 0" class="mr-2 text-gray-400">└</span>
-                <span class="font-medium text-gray-900 dark:text-white">{{ node.name.en }}</span>
+    <tr class="border-t border-gray-100 transition-colors hover:bg-gray-50 dark:border-gray-700 dark:hover:bg-gray-700/40">
+        <td class="px-5 py-3">
+            <div class="flex min-w-0 items-center">
+                <span class="truncate font-medium text-gray-900 dark:text-white">{{ node.name.en }}</span>
                 <span
                     v-if="node.is_featured"
-                    class="ml-2 px-1.5 py-0.5 text-[10px] font-medium text-amber-800 bg-amber-100 rounded dark:bg-amber-900 dark:text-amber-300"
+                    class="ml-2 shrink-0 rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-medium text-amber-700 dark:bg-amber-900/40 dark:text-amber-300"
                 >
                     Featured
                 </span>
             </div>
         </td>
-        <td class="px-6 py-3 font-mono text-xs">{{ node.slug }}</td>
-        <td class="px-6 py-3">{{ node.products_count }}</td>
-        <td class="px-6 py-3">
+        <td class="truncate px-4 py-3 font-mono text-xs text-gray-500 dark:text-gray-400" :title="node.slug">{{ node.slug }}</td>
+        <td class="px-4 py-3 text-center tabular-nums">{{ node.products_count }}</td>
+        <td class="px-4 py-3">
             <span
-                class="px-2 py-0.5 text-xs font-medium rounded"
+                class="inline-flex rounded-full px-2.5 py-1 text-xs font-medium"
                 :class="node.is_active
-                    ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300'
+                    ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300'
                     : 'bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-400'"
             >
                 {{ node.is_active ? 'Active' : 'Inactive' }}
             </span>
         </td>
-        <td class="px-6 py-3 text-right whitespace-nowrap">
+        <td class="whitespace-nowrap px-4 py-3 text-right">
             <Link
                 :href="route('admin.categories.edit', node.id)"
-                class="font-medium text-brand-700 hover:underline dark:text-brand-600"
+                class="inline-flex items-center rounded-md px-2.5 py-1.5 text-xs font-medium text-brand-700 hover:bg-brand-50 dark:text-brand-300 dark:hover:bg-brand-900/30"
             >
                 Edit
             </Link>
             <button
                 type="button"
-                class="ml-4 font-medium text-red-600 hover:underline dark:text-red-500"
+                class="ml-1 inline-flex items-center rounded-md px-2.5 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-900/20"
                 @click="$emit('delete', node)"
             >
                 Delete
@@ -52,12 +52,4 @@ defineEmits(['delete'])
         </td>
     </tr>
 
-    <!-- Recursive: renders the subtree beneath this row -->
-    <CategoryRow
-        v-for="child in node.children"
-        :key="child.id"
-        :node="child"
-        :depth="depth + 1"
-        @delete="$emit('delete', $event)"
-    />
 </template>

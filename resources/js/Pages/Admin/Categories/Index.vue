@@ -26,20 +26,27 @@ const destroy = (category) => {
 
             <PageHeader
                 title="Categories"
-                :subtitle="`${total} categories`"
+                :subtitle="`${total} parent categories`"
                 action-label="Add category"
                 :action-href="route('admin.categories.create')"
             />
 
-            <div class="overflow-x-auto bg-white rounded-lg shadow dark:bg-gray-800">
-                <table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
+            <div class="overflow-x-auto rounded-xl border border-gray-200 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-800">
+                <table class="w-full min-w-[780px] table-fixed text-left text-sm text-gray-600 dark:text-gray-300">
+                    <colgroup>
+                        <col class="w-[42%]" />
+                        <col class="w-[24%]" />
+                        <col class="w-[11%]" />
+                        <col class="w-[11%]" />
+                        <col class="w-[12%]" />
+                    </colgroup>
                     <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
                         <tr>
-                            <th scope="col" class="px-6 py-3">Category</th>
-                            <th scope="col" class="px-6 py-3">Slug</th>
-                            <th scope="col" class="px-6 py-3">Products</th>
-                            <th scope="col" class="px-6 py-3">Status</th>
-                            <th scope="col" class="px-6 py-3 text-right">Actions</th>
+                            <th scope="col" class="px-5 py-3.5">Category</th>
+                            <th scope="col" class="px-4 py-3.5">Slug</th>
+                            <th scope="col" class="px-4 py-3.5 text-center">Products</th>
+                            <th scope="col" class="px-4 py-3.5">Status</th>
+                            <th scope="col" class="px-4 py-3.5 text-right">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -47,7 +54,6 @@ const destroy = (category) => {
                             v-for="node in tree"
                             :key="node.id"
                             :node="node"
-                            :depth="0"
                             @delete="destroy"
                         />
 
