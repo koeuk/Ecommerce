@@ -6,8 +6,6 @@ defineProps({
 })
 
 defineEmits(['delete'])
-
-const expanded = ref(false)
 </script>
 
 <template>
