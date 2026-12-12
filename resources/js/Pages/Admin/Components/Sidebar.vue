@@ -34,6 +34,7 @@ const sections = computed(() => [
         items: [
             { label: 'Orders', href: route('admin.orders.index'), path: '/admin/orders', icon: 'cart', show: can('view order') },
             { label: 'Customers', href: route('admin.customers.index'), path: '/admin/customers', icon: 'users', show: can('view customer') },
+            { label: 'Users', href: route('admin.users.index'), path: '/admin/users', icon: 'userPlus', show: can('view user') },
         ],
     },
 ])
@@ -46,6 +47,7 @@ const icons = {
     layers: 'M10 2l8 4-8 4-8-4 8-4zm8 8l-8 4-8-4m16 4l-8 4-8-4',
     cart: 'M3 3h2l.6 3M7 13h9l2-7H5.6M7 13l-1.4 3H17M8 18a1 1 0 100 2 1 1 0 000-2zm8 0a1 1 0 100 2 1 1 0 000-2z',
     users: 'M13 6a3 3 0 11-6 0 3 3 0 016 0zM3 18a7 7 0 0114 0H3z',
+    userPlus: 'M10 9a3 3 0 100-6 3 3 0 000 6zm-6 9a6 6 0 0112 0H4zm13-9V6h-2V4h2V2h2v2h2v2h-2v3h-2z',
 }
 </script>
 

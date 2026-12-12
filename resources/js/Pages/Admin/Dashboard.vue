@@ -1,6 +1,6 @@
 <script setup>
 import { onMounted } from 'vue'
-import { Head, Link } from '@inertiajs/vue3'
+import { Head, Link, usePage } from '@inertiajs/vue3'
 import { initFlowbite } from 'flowbite'
 import AdminLayout from './Components/AdminLayout.vue'
 import StatCard from './Components/StatCard.vue'
@@ -15,6 +15,9 @@ defineProps({
     recentOrders: { type: Array, default: () => [] },
     topProducts: { type: Array, default: () => [] },
 })
+
+const page = usePage()
+const canCreateUser = (page.props.auth?.user?.permissions ?? []).includes('create user')
 
 onMounted(() => initFlowbite())
 
@@ -38,11 +41,23 @@ const statusTone = {
         <main class="p-4 pt-20 md:ml-64">
             <FlashMessages />
 
-            <div class="mb-6">
-                <h1 class="text-2xl font-semibold text-gray-900 dark:text-white">Dashboard</h1>
-                <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                    Overview of your store.
-                </p>
+            <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h1 class="text-2xl font-semibold text-gray-900 dark:text-white">Dashboard</h1>
+                    <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+                        Overview of your store.
+                    </p>
+                </div>
+                <Link
+                    v-if="canCreateUser"
+                    :href="route('admin.users.create')"
+                    class="inline-flex items-center gap-2 rounded-lg bg-brand-700 px-4 py-2 text-sm font-medium text-white transition hover:bg-brand-800 focus:outline-none focus:ring-4 focus:ring-brand-200 dark:focus:ring-brand-900"
+                >
+                    <svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                        <path d="M10 9a3 3 0 100-6 3 3 0 000 6zm-6 9a6 6 0 0112 0H4zm13-9V6h-2V4h2V2h2v2h2v2h-2v3h-2z" />
+                    </svg>
+                    Create user
+                </Link>
             </div>
 
             <!-- Headline stats -->

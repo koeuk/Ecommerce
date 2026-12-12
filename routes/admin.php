@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\InventoryController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -108,6 +109,16 @@ Route::middleware('can:view customer')->group(function () {
 Route::put('customers/{customer:id}/active', [CustomerController::class, 'toggleActive'])
     ->middleware('can:update customer')
     ->name('customers.active');
+
+// Users
+Route::middleware('can:view user')->group(function () {
+    Route::get('users', [UserController::class, 'index'])->name('users.index');
+});
+
+Route::middleware('can:create user')->group(function () {
+    Route::get('users/create', [UserController::class, 'create'])->name('users.create');
+    Route::post('users', [UserController::class, 'store'])->name('users.store');
+});
 
 // Inventory
 Route::middleware('can:view inventory')->group(function () {
